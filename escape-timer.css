@@ -1,0 +1,260 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.container {
+    background: white;
+    padding: 2rem 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+h1, h2, p {
+    margin: 0;
+}
+
+h1 {
+    color: #1c1e21;
+    margin-bottom: 0.5rem;
+}
+
+p {
+    color: #606770;
+    margin-top: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+h2 {
+    font-size: 1.2rem;
+    color: #333;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 0.5rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.timer-options, .immediate-escape {
+    margin-bottom: 1rem;
+}
+
+.timer-btn, #immediate-btn {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin: 5px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.timer-btn {
+    background-color: #e7f3ff;
+    color: #007bff;
+}
+
+.timer-btn:hover {
+    background-color: #d0e8ff;
+    transform: translateY(-2px);
+}
+
+#immediate-btn {
+    background-color: #fff0f1;
+    color: #dc3545;
+    width: 80%;
+    font-weight: bold;
+}
+
+#immediate-btn:hover {
+    background-color: #ffe0e3;
+    transform: translateY(-2px);
+}
+
+#status-display {
+    margin-top: 1.5rem;
+    color: #007bff;
+    font-weight: bold;
+    font-size: 1.2rem;
+    min-height: 30px;
+}
+
+/* iOS 가짜 전화 화면 스타일 */
+.call-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #1c1c1c; /* iOS 다크 모드 배경색 */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* 상단과 하단으로 요소를 분리 */
+    align-items: center;
+    padding: 60px 20px 80px; /* 상단, 좌우, 하단 여백 */
+    margin: 0;
+    border-radius: 0;
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+.caller-info {
+    text-align: center;
+}
+
+.caller-name {
+    font-size: 2.8rem;
+    font-weight: 500;
+    color: white;
+    margin: 0;
+}
+
+.call-status {
+    font-size: 1.5rem;
+    color: #a0a0a0;
+    margin-top: 10px;
+}
+
+.call-actions {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 250px; /* 버튼 사이의 최대 거리 */
+}
+
+.action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.action label {
+    margin-top: 10px;
+    font-size: 1rem;
+    color: #fff;
+}
+
+.call-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-size: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.decline {
+    background-color: #ff3b30;
+}
+
+.accept {
+    background-color: #34c759;
+}
+
+/* CSS로 전화기 아이콘 그리기 */
+.decline::before {
+    content: '\00d7';
+    font-size: 3.5rem;
+    line-height: 70px;
+}
+
+.accept::before {
+    content: '\1F4DE'; /* 전화기 이모지 */
+}
+
+/* 통화 중 화면 스타일 */
+.caller-info-incall {
+    text-align: center;
+    margin-top: 60px;
+}
+
+#call-duration {
+    font-size: 1.2rem;
+    color: #a0a0a0;
+    margin-top: 8px;
+}
+
+.incall-actions {
+    margin-bottom: 80px;
+}
+
+#end-call-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-size: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background-color: #ff3b30; /* iOS의 종료 버튼 색상 */
+}
+
+#end-call-btn::before {
+    content: '\1F4DE';
+    transform: rotate(135deg);
+}
+
+/* 통화 중 키패드 스타일 */
+#keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    width: 100%;
+    max-width: 250px;
+    margin: 20px 0;
+}
+
+.keypad-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: none;
+    background-color: #333;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.2s;
+}
+
+.keypad-btn:active {
+    background-color: #555;
+}
+
+.keypad-btn span {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.keypad-btn small {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    margin-top: 2px;
+}
+
+/* 유틸리티 클래스 */
+.hidden {
+    display: none !important;
+}

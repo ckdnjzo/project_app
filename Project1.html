@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>회피 타이머 프로젝트</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background-color: #f9f9f9;
+        margin: 0;
+        padding: 20px;
+      }
+      h1,
+      h2 {
+        color: #111;
+      }
+      .section {
+        background: white;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+      ul,
+      ol {
+        padding-left: 20px;
+      }
+      p {
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>회피 타이머 프로젝트</h1>
+
+    <div class="section">
+      <h2>1. 개요</h2>
+      <p>
+        회피 타이머는 불편하거나 어색한 상황에서 빠져나올 명분을 만들어주는
+        웹앱이다. 타이머를 설정해두면 일정 시간이 지난 후, 마치 전화가 오는
+        것처럼 알림이 울린다. 사용자는 자연스럽게 그 자리를 벗어날 수 있다.
+      </p>
+      <p>
+        이 앱은 단순한 장난이 아니라, 감정 표현이 어려운 상황에서 '합리적인
+        핑계'를 제공해주는 도구다.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>2. 사용 시나리오</h2>
+      <ul>
+        <li>소개팅 자리에서 어색하거나 불편할 때</li>
+        <li>길거리 설문이나 영업 권유에서 빠져나오고 싶을 때</li>
+        <li>친구와의 만남 중 갑자기 불편한 분위기가 흐를 때</li>
+        <li>누군가와 대화를 끝내고 싶지만 핑계가 필요할 때</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>3. 주요 기능</h2>
+      <ul>
+        <li>타이머 설정 (예: 30초, 1분, 3분 등)</li>
+        <li>가짜 전화 UI + 진동/소리 알림</li>
+        <li>즉시 실행 버튼 (긴급 탈출용)</li>
+        <li>알림 메시지/발신자 이름 사용자 지정</li>
+        <li>시크릿 모드 (앱처럼 안 보이게 위장 가능)</li>
+        <li>
+          <strong>회피 랭킹 시스템</strong>: 사용자들이 작성한 회피 사유를 앱 내
+          커뮤니티에 공유하여 공감을 많이 받은 핑계는 '이번주 회피 랭킹'을
+          선정해 재치 있고 쓸모 있는 회피법을 유저들끼리 공유
+        </li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>4. 기술 스택</h2>
+      <ul>
+        <li><strong>FrontEnd</strong>: React.js, Tailwind CSS, React Router, Axios</li>
+        <li>
+          <strong>Logic</strong>: JavaScript (타이머, 가짜전화 트리거, 이벤트
+          핸들링)
+        </li>
+        <li>
+          <strong>BackEnd</strong>: Firebase (실시간 데이터 저장, 사용자 인증,
+          호스팅)
+        </li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>5. 사용자 타겟</h2>
+      <ul>
+        <li>20~30대 대학생 또는 사회 초년생</li>
+        <li>소개팅, 미팅, 네트워킹 상황이 잦은 사용자</li>
+        <li>즉각적인 대응보다는 '명분 있는 퇴장'을 선호하는 사람</li>
+        <li>MBTI <strong>I</strong></li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>6. 역할 분담</h2>
+      <ul>
+        <li>차원 - FrontEnd</li>
+        <li>미르 - FrontEnd</li>
+        <li>도경 - Logic</li>
+        <li>기우 - BackEnd</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>7. 발전 방향</h2>
+      <ul>
+        <li>PWA로 설치 가능한 앱화</li>
+        <li>가짜 전화 인터페이스에 음성까지 추가</li>
+        <li>기기 진동/볼륨 설정 연동</li>
+        <li>AI 음성 통화 시뮬레이션 기능 도입</li>
+      </ul>
+    </div>
+  </body>
+</html>

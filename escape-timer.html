@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회피 타이머</title>
+    <link rel="stylesheet" href="escape-timer.css">
+</head>
+<body>
+
+    <!-- 기본 타이머 설정 화면 -->
+    <div id="main-ui" class="container">
+        <h1>회피 타이머</h1>
+        <p>어색한 상황에서 탈출이 필요할 때, 아래 버튼을 눌러 가짜 전화를 받으세요.</p>
+        
+        <div class="timer-options">
+            <h2>시간 설정</h2>
+            <button class="timer-btn" data-time="30">30초</button>
+            <button class="timer-btn" data-time="60">1분</button>
+            <button class="timer-btn" data-time="300">5분</button>
+            <button class="timer-btn" data-time="600">10분</button>
+        </div>
+
+        <div class="immediate-escape">
+            <h2>긴급 탈출</h2>
+            <button id="immediate-btn">즉시 실행</button>
+        </div>
+
+        <div id="status-display"></div>
+    </div>
+
+    <!-- 가짜 전화 화면 (iOS 테마) -->
+    <div id="fake-call-ui" class="container call-screen hidden">
+        <div class="caller-info">
+            <p id="caller-name-ios" class="caller-name">엄마</p>
+            <p class="call-status">iPhone</p>
+        </div>
+        <div class="call-actions">
+            <div class="action">
+                <button id="decline-btn" class="call-btn decline"></button>
+                <label>거절</label>
+            </div>
+            <div class="action">
+                <button id="accept-btn" class="call-btn accept"></button>
+                <label>응답</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- 통화 중 화면 (초기에는 숨겨져 있음) -->
+    <div id="in-call-ui" class="container call-screen hidden">
+        <div class="caller-info-incall">
+            <p id="caller-name-incall" class="caller-name">엄마</p>
+            <p id="call-duration" class="call-status">00:00</p>
+        </div>
+
+        <div id="keypad">
+            <button class="keypad-btn"><span>1</span></button>
+            <button class="keypad-btn"><span>2</span><small>ABC</small></button>
+            <button class="keypad-btn"><span>3</span><small>DEF</small></button>
+            <button class="keypad-btn"><span>4</span><small>GHI</small></button>
+            <button class="keypad-btn"><span>5</span><small>JKL</small></button>
+            <button class="keypad-btn"><span>6</span><small>MNO</small></button>
+            <button class="keypad-btn"><span>7</span><small>PQRS</small></button>
+            <button class="keypad-btn"><span>8</span><small>TUV</small></button>
+            <button class="keypad-btn"><span>9</span><small>WXYZ</small></button>
+            <button class="keypad-btn"><span>*</span></button>
+            <button class="keypad-btn"><span>0</span><small>+</small></button>
+            <button class="keypad-btn"><span>#</span></button>
+        </div>
+
+        <div class="incall-actions">
+            <button id="end-call-btn" class="call-btn decline"></button>
+        </div>
+    </div>
+
+    <!-- 벨소리 오디오 -->
+    <audio id="ringtone" src="https://cdn.pixabay.com/download/audio/2022/02/21/audio_a708224238.mp3" loop></audio>
+
+    <script src="escape-timer.js"></script>
+</body>
+</html>

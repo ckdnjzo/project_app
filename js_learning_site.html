@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 기초 학습</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #212529;
+        }
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 1rem 2rem;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        header {
+            text-align: center;
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        h1 {
+            color: #495057;
+        }
+        h2 {
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 0.5rem;
+            margin-top: 2.5rem;
+        }
+        h3 {
+            color: #343a40;
+            margin-top: 1.5rem;
+        }
+        code {
+            background-color: #e9ecef;
+            padding: 0.2em 0.4em;
+            margin: 0;
+            font-size: 85%;
+            border-radius: 3px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+        }
+        pre {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 1em;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 0.9em;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 100%;
+        }
+        .interactive-box {
+            border: 1px solid #ced4da;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            border-radius: 5px;
+            background-color: #f8f9fa;
+        }
+        .interactive-box button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+        .interactive-box button:hover {
+            background-color: #218838;
+        }
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1rem;
+            border-top: 1px solid #dee2e6;
+            font-size: 0.9em;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>JavaScript 기초 학습 사이트</h1>
+            <p>웹 페이지를 동적으로 만들어주는 JavaScript의 핵심 개념을 배워보세요.</p>
+        </header>
+
+        <main>
+            <section id="intro">
+                <h2>1. JavaScript란?</h2>
+                <p>
+                    JavaScript는 웹 브라우저에서 실행되는 프로그래밍 언어입니다. HTML이 웹페이지의 '구조'를, CSS가 '스타일'을 담당한다면, JavaScript는 '동작'을 담당합니다.
+                    사용자의 클릭에 반응하거나, 서버로부터 데이터를 가져와 화면을 업데이트하는 등의 일을 할 수 있습니다.
+                </p>
+            </section>
+
+            <section id="variables">
+                <h2>2. 변수 (Variables)</h2>
+                <p>변수는 데이터를 저장하는 공간입니다. <code>let</code>, <code>const</code>, <code>var</code> 키워드를 사용하여 선언할 수 있습니다.</p>
+                <h3><code>let</code></h3>
+                <p>값이 변경될 수 있는 변수를 선언할 때 사용합니다.</p>
+                <pre><code>let name = "홍길동";
+console.log(name); // "홍길동"
+
+name = "성춘향";
+console.log(name); // "성춘향"</code></pre>
+
+                <h3><code>const</code></h3>
+                <p>한 번만 값을 할당할 수 있는, 즉 변하지 않는 상수(constant)를 선언할 때 사용합니다. 재할당이 불가능합니다.</p>
+                <pre><code>const PI = 3.14;
+console.log(PI); // 3.14
+
+// PI = 3.14159; // 이 코드는 에러를 발생시킵니다.</code></pre>
+            </section>
+
+            <section id="data-types">
+                <h2>3. 자료형 (Data Types)</h2>
+                <p>JavaScript에는 여러 종류의 데이터 타입이 있습니다.</p>
+                <ul>
+                    <li><strong>String:</strong> 문자열 (예: <code>"안녕하세요"</code>)</li>
+                    <li><strong>Number:</strong> 숫자 (예: <code>100</code>, <code>3.14</code>)</li>
+                    <li><strong>Boolean:</strong> 참(true) 또는 거짓(false)</li>
+                    <li><strong>Object:</strong> 여러 데이터를 키-값 쌍으로 저장하는 구조 (예: <code>{ name: "철수", age: 12 }</code>)</li>
+                </ul>
+                <pre><code>let message = "Hello, world!"; // String
+let age = 25; // Number
+let isStudent = true; // Boolean
+let person = { name: "영희", city: "서울" }; // Object
+
+console.log(typeof message); // "string"
+console.log(typeof age);     // "number"</code></pre>
+            </section>
+
+            <section id="functions">
+                <h2>4. 함수 (Functions)</h2>
+                <p>함수는 특정 작업을 수행하는 코드의 묶음입니다. 반복되는 코드를 함수로 만들어두면 필요할 때마다 호출하여 재사용할 수 있습니다.</p>
+                <pre><code>// 함수 선언
+function greet(name) {
+    return "안녕하세요, " + name + "님!";
+}
+
+// 함수 호출
+let greetingMessage = greet("김민준");
+console.log(greetingMessage); // "안녕하세요, 김민준님!"</code></pre>
+            </section>
+
+            <section id="dom-manipulation">
+                <h2>5. DOM 조작 (실습)</h2>
+                <p>JavaScript의 가장 강력한 기능 중 하나는 웹 페이지의 HTML 요소(DOM)를 직접 제어하는 것입니다. 아래 버튼을 눌러보세요.</p>
+                
+                <div class="interactive-box">
+                    <h3 id="interactive-heading">이곳의 텍스트가 바뀝니다.</h3>
+                    <p id="interactive-paragraph">버튼을 누르면 이 문장이 변경됩니다.</p>
+                    <button id="change-text-btn">텍스트 변경하기</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>기초부터 탄탄히! 즐거운 코딩 공부 되세요.</p>
+        </footer>
+    </div>
+
+    <script>
+        // 5. DOM 조작 실습을 위한 JavaScript 코드
+        const changeTextButton = document.getElementById('change-text-btn');
+        const heading = document.getElementById('interactive-heading');
+        const paragraph = document.getElementById('interactive-paragraph');
+
+        let clickCount = 0;
+
+        changeTextButton.addEventListener('click', function() {
+            clickCount++;
+            heading.textContent = "버튼이 " + clickCount + "번 클릭되었습니다!";
+            paragraph.textContent = "JavaScript가 HTML 내용을 성공적으로 변경했습니다. 🎉";
+            
+            // 버튼 색상도 변경해보기
+            changeTextButton.style.backgroundColor = '#0056b3';
+            changeTextButton.textContent = "성공!";
+        });
+    </script>
+</body>
+</html>
